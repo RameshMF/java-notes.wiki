@@ -4,7 +4,7 @@ Sample source code to demonstrate String constant pool.
 
 ## String Constant Pool Diagram
 
-![](https://github.com/RameshMF/java-notes/blob/master/string-constant-pool.png)
+![](https://github.com/RameshMF/java-notes/blob/master/string-constant-pool-latest.png)
 
 ## Sample Code
 ```java
