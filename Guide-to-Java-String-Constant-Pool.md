@@ -2,6 +2,11 @@ http://www.baeldung.com/java-string-pool
 
 Sample source code to demonstrate String constant pool.
 
+## String Constant Pool Diagram
+
+![](https://github.com/RameshMF/java-notes/blob/master/string-constant-pool.png)
+
+## Sample Code
 ```java
 private static void stringPool(){
          String s1 = "Helloworld";
