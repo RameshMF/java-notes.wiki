@@ -2,16 +2,18 @@
 In this post, we will learn the important topic that is String Constant Pool.
 The String object is the most used class in the Java language and it is immutable. String objects are stored in a special memory area known as string constant pool.
 
-As we know that he string is Immutable in Java because String objects are cached in String pool. Since cached String literals are shared between multiple clients there is always a risk, where one client's action would affect all another client. For example, if one client changes the value of String "Test" to "TEST", all other clients will also see that value. Since caching of String objects was important from performance reason this risk was avoided by making String class Immutable.
+As we know that the string is immutable in Java because String objects are cached in String pool. Since cached String literals are shared between multiple clients there is always a risk, where one client's action would affect all another client. For example, if one client changes the value of String "Test" to "TEST", all other clients will also see that value. Since caching of String objects was important from performance reason this risk was avoided by making String class Immutable.
 
 As String is immutable it can safely share between many threads which is very important for multi-threaded programming and to avoid any synchronization issues in Java, Immutability also makes String instance thread-safe in Java, means you don't need to synchronize String operation externally.
 
 The main advantage of immutable objects is that
 ```
-You can share duplicates by pointing them to a single instance.
+**You can share duplicates by pointing them to a single instance.**
 ```
 ```
-String class in Java is final class because if String were not final, you could create a subclass and have two strings that look alike when "seen as Strings", but that are actually different.
+String class in Java is final class because if String were not final,
+you could create a subclass and have two strings that look alike when
+"seen as Strings", but that are actually different.
 ```
 ## 2. What will we learn?
 1. What is the String Constant Pool
