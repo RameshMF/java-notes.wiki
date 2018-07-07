@@ -8,7 +8,7 @@ As String is immutable it can safely share between many threads which is very im
 
 The main advantage of immutable objects is that
 ```
-**You can share duplicates by pointing them to a single instance.**
+You can share duplicates by pointing them to a single instance.
 ```
 ```
 String class in Java is final class because if String were not final,
