@@ -6,8 +6,8 @@ Method overloading is one of the ways that Java supports polymorphism. If you ha
 
 When an overloaded method is invoked, Java uses the type and/or a number of arguments as its guide to determine which version of the overloaded method to actually call. Thus, overloaded methods must differ in the type and/or a number of their parameters.
 
-- You cannot overload methods with the methods differing in return types alone.
-- You cannot overload methods with the methods differing in exception specifications alone.
+You cannot overload methods with the methods differing in return types alone.
+You cannot overload methods with the methods differing in exception specifications alone.
 
 ## Method Overloading Example
 
@@ -49,6 +49,14 @@ class OverloadDemo {
         return a * a;
     }
 }
+```
+Output:
+```
+No parameters
+a: 10
+a and b: 10 20
+double a: 123.25
+Result of ob.test(123.25): 15190.5625
 ```
 As you can see, test( ) is overloaded four times. The first version takes no parameters, the second takes one integer parameter, the third takes two integer parameters, and the fourth takes one double parameter. The fact that the fourth version of test( ) also returns a value is of no consequence relative to overloading, since return types do not play a role in overload resolution.
 
@@ -228,6 +236,47 @@ overload resolution. For resolving a method call, it first looks for the exact m
 same number of parameters and types of parameters. If it can’t find an exact match, it looks for the closest match by
 using upcasts.
 
+## Method Overloading and Type Promotion
+One type is promoted to another implicitly if no matching datatype is found. Let's understand the concept by the figure given below:
+
+diagram here
+
+Type Promotion table: 
+The data type on the left side can be promoted to the any of the data type present in the right side of it.
+```
+byte → short → int → long
+short → int → long
+int → long → float → double
+float → double
+long → float → double
+```
+As displayed in the above diagram, byte can be promoted to short, int, long, float or double. The short datatype can be promoted to int,long,float or double. The char datatype can be promoted to int,long,float or double and so on.
+
+### Example of Method Overloading with type promotion
+```java
+package com.javaguides.corejava.basics.polymorphism;
+
+public class MethodOverloading {
+    void sum(int a, long b) {
+        System.out.println(a + b);
+    }
+
+    void sum(int a, int b, int c) {
+        System.out.println(a + b + c);
+    }
+
+    public static void main(String args[]) {
+        MethodOverloading obj = new MethodOverloading();
+        obj.sum(20, 20); // now second int literal will be promoted to long
+        obj.sum(20, 20, 20);
+    }
+}
+```
+Output:
+```
+40
+60
+```
 If the compiler can’t find any match, then you’ll get a compiler error:
 ```java
 package com.javaguides.corejava.basics.polymorphism;
