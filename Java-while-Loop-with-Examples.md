@@ -1,5 +1,10 @@
 In this quick article, we will learn how to use while loop with examples. The while loop is Java’s most fundamental loop statement. It repeats a statement or block while its controlling expression is true.
 
+## Table of contents
+1. Simple while Loop Example
+2. The while Loop with No Body
+3. Infinite while Loop
+
 ### Syntex
 ```java
 while(condition) {
@@ -8,7 +13,7 @@ while(condition) {
 ```
 The condition can be any Boolean expression. The body of the loop will be executed as long as the conditional expression is true. When the condition becomes false, control passes to the next line of code immediately following the loop. The curly braces are unnecessary if only a single statement is being repeated.
 
-## Simple while Loop Example
+## 1. Simple while Loop Example
 Here is a while loop that counts down from 10, printing exactly ten lines of "tick":
 ```java
 package net.javaguides.corejava.controlstatements.loops;
@@ -36,7 +41,7 @@ tick 3
 tick 2
 tick 1
 ```
-## The while Loop with No Body
+## 2. The while Loop with No Body
 The body of the while (or any other of Java’s loops) can be empty. This is because a null statement (one that consists only of a semicolon) is syntactically valid in Java. For example, consider the following program:
 ```java
 package net.javaguides.corejava.controlstatements.loops;
@@ -57,7 +62,7 @@ Output:
 ```
 Midpoint is 150
 ```
-## Infinite while Loop
+## 3. Infinite while Loop
 If you pass true in the while loop, it will be an infinite while loop.
 
 Syntax:
