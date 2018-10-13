@@ -1,5 +1,8 @@
-A variable is a container which holds the value while the java program is executed. A variable is assigned with a datatype.
-The variable is the basic unit of storage in a Java program. A variable is defined by the combination of an identifier, a type, and an optional initializer. In addition, all variables have a scope, which defines their visibility, and a lifetime.
+A variable is a container which holds the value while the java program is executed. A variable is assigned with a datatype. A variable is the name given to a memory location. It is the basic unit of storage in a program.
+
+1. The value stored in a variable can be changed during program execution.
+1. A variable is only a name given to a memory location, all the operations done on the variable effects that memory location.
+1. In Java, all the variables must be declared before they can be used.
 
 ## Declaring a Variable
 In Java, all variables must be declared before they can be used. The basic form of a variable declaration is shown here:
