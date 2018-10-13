@@ -38,41 +38,59 @@ The switch statement works like this: The value of the expression is compared wi
 The break statement is used inside the switch to terminate a statement sequence. When a break statement is encountered, execution branches to the first line of code that follows the entire switch statement. This has the effect of “jumping out” of the switch.
 
 ## 1. Java switch case Simple Example
+The following code example, SwitchDemo, declares an int named month whose value represents a month. The code displays the name of the month, based on the value of month, using the switch statement.
 ```java
-package net.javaguides.corejava.controlstatements.switchcluase;
+public class SwitchDemo {
+    public static void main(String[] args) {
 
-public class SampleSwitch {
-    public static void main(String args[]) {
-        for (int i = 0; i < 6; i++)
-            switch (i) {
-                case 0:
-                    System.out.println(i + " is zero.");
-                    break;
-                case 1:
-                    System.out.println(i + " is one.");
-                    break;
-                case 2:
-                    System.out.println(i + " is two.");
-                    break;
-                case 3:
-                    System.out.println(i + " is three.");
-                    break;
-                default:
-                    System.out.println(i + " greater than 3.");
-            }
+        int month = 8;
+        String monthString;
+        switch (month) {
+            case 1:
+                monthString = "January";
+                break;
+            case 2:
+                monthString = "February";
+                break;
+            case 3:
+                monthString = "March";
+                break;
+            case 4:
+                monthString = "April";
+                break;
+            case 5:
+                monthString = "May";
+                break;
+            case 6:
+                monthString = "June";
+                break;
+            case 7:
+                monthString = "July";
+                break;
+            case 8:
+                monthString = "August";
+                break;
+            case 9:
+                monthString = "September";
+                break;
+            case 10:
+                monthString = "October";
+                break;
+            case 11:
+                monthString = "November";
+                break;
+            case 12:
+                monthString = "December";
+                break;
+            default:
+                monthString = "Invalid month";
+                break;
+        }
+        System.out.println(monthString);
     }
 }
 ```
-Output:
-```
-0 is zero.
-1 is one.
-2 is two.
-3 is three.
-4 greater than 3.
-5 greater than 3.
-```
-As you can see, each time through the loop, the statements associated with the case constant that matches i are executed. All others are bypassed. After i is greater than 3, no case statements match, so the default statement is executed.
+In this case, August is printed to standard output.
 
 ## 2. Java switch Statement with Break (break statements are optional)
 The break statement is optional. If you omit the break, execution will continue on into the next case. It is sometimes desirable to have multiple cases without break statements between them.
