@@ -1,6 +1,17 @@
 In this quick article, we will discuss for loop with examples. The for statement provides a compact way to iterate over a range of values. Programmers often refer to it as the "for loop" because of the way in which it repeatedly loops until a particular condition is satisfied.
+## Table of contents
+* Java for Loop Syntax
+* How for Loop Works
+* Simple for Loop Example
+* Using the Comma
+* The For-Each Version of the for Loop
+* for-each Loop with Break
+* for-each Loop is Essentially Read-Only
+* for-each - Iterating Over Multidimensional Arrays
+* Search an Array Using for-each Style Example
+* Nested for Loops
 
-## Syntex
+## Java for Loop Syntax
 ```java
 for (initialization; termination;
      increment) {
@@ -194,7 +205,7 @@ Summation of first 5 elements: 15
 There is one important point to understand about the for-each style loop. Its iteration variable is “read-only” as it relates to the underlying array. An assignment to the iteration variable has no effect on the underlying array. In other words, we can’t change the contents of the array by assigning the iteration variable a new value. 
 
 For example, consider this program:
-```
+```java
 package net.javaguides.corejava.controlstatements.loops;
 
 public class ForEachNoChange {
