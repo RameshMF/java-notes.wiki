@@ -8,7 +8,7 @@ while(condition) {
 ```
 The condition can be any Boolean expression. The body of the loop will be executed as long as the conditional expression is true. When the condition becomes false, control passes to the next line of code immediately following the loop. The curly braces are unnecessary if only a single statement is being repeated.
 
-## Simple while loop example
+## Simple while Loop Example
 Here is a while loop that counts down from 10, printing exactly ten lines of "tick":
 ```java
 package net.javaguides.corejava.controlstatements.loops;
@@ -36,6 +36,7 @@ tick 3
 tick 2
 tick 1
 ```
+## The while Loop with No Body
 The body of the while (or any other of Java’s loops) can be empty. This is because a null statement (one that consists only of a semicolon) is syntactically valid in Java. For example, consider the following program:
 ```java
 package net.javaguides.corejava.controlstatements.loops;
@@ -56,7 +57,6 @@ Output:
 ```
 Midpoint is 150
 ```
-
 ## Infinite while Loop
 If you pass true in the while loop, it will be an infinite while loop.
 
