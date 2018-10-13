@@ -2,10 +2,10 @@ In this quick article, we will discuss how to use a do-while loop with examples.
 
 The do-while loop always executes its body at least once, because its conditional expression is at the bottom of the loop.
 ## Table of contents
-1. do-while Loop Syntex
+1. do-while Loop Syntax
 1. Simple do-while Loop Example
 1. do-while Loop with Menu Selection Example
-## 1. Syntex
+## 1. Syntax
 ```java
 do {
 // body of a loop
