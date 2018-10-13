@@ -48,7 +48,7 @@ x now greater than y
 ```
 ## Java Nested if Statement
 When there is an if statement inside another if statement then it is called the nested if statement.
-The structure of nested if looks like this:
+###Syntex
 ```java
 if(condition_1) {
    Statement1(s);
@@ -130,7 +130,7 @@ Grade = C
 ```
 Note that the value of testscore can satisfy more than one expression in the compound statement: 76 >= 70 and 76 >= 60. However, once a condition is satisfied, the appropriate statements are executed (grade = 'C';) and the remaining conditions are not evaluated.
 ## Java if-else-if Statement
-A common programming construct that is based upon a sequence of nested ifs is the if-elseif ladder.
+A common programming construct that is based upon a sequence of nested ifs is the if-else-if ladder.
 ### Syntex
 ```java
 Syntax:
