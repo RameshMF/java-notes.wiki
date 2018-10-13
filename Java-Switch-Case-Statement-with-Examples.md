@@ -1,6 +1,12 @@
 In this quick article, we will look into Switch case statement, which is used when we have a number of options (or choices) and we may need to perform a different task for each choice.
 
-## Java Switch Case Statement with Examples
+## Table of contents
+1. Switch Case Simple Example
+1. Switch Case Statement with Break
+1. Java Switch Statement with String
+1. Java Switch Statement with Enum
+1. Nested switch Statements
+
 The switch statement is Java’s multiway branch statement. It provides an easy way to dispatch execution to different parts of your code based on the value of an expression. As such, it often provides a better alternative than a large series of if-else-if statements. 
 
 ### Syntex
@@ -31,7 +37,7 @@ The switch statement works like this: The value of the expression is compared wi
 
 The break statement is used inside the switch to terminate a statement sequence. When a break statement is encountered, execution branches to the first line of code that follows the entire switch statement. This has the effect of “jumping out” of the switch.
 
-### Switch Case Simple Example
+## 1. Java switch case Simple Example
 ```java
 package net.javaguides.corejava.controlstatements.switchcluase;
 
@@ -68,7 +74,7 @@ Output:
 ```
 As you can see, each time through the loop, the statements associated with the case constant that matches i are executed. All others are bypassed. After i is greater than 3, no case statements match, so the default statement is executed.
 
-### Switch Case Statement with Break (break statements are optional)
+## 2. Java switch Statement with Break (break statements are optional)
 The break statement is optional. If you omit the break, execution will continue on into the next case. It is sometimes desirable to have multiple cases without break statements between them.
 ```java
 package net.javaguides.corejava.controlstatements.switchcluase;
@@ -113,7 +119,7 @@ i is 10 or more
 i is 10 or more
 ```
 As you can see, execution falls through each case until a break statement (or the end of the switch) is reached.
-### Java Switch Statement with String
+## 3.Java switch Statement with String
 Beginning with JDK 7, we can use a string to control a switch statement.
 Below example demonstrates use a string to control a switch statement.
 ```java
@@ -143,7 +149,7 @@ Output:
 ```
 two
 ```
-### Java Switch Statement with Enum
+## 4. Java switch Statement with Enum
 In real-time projects, enums are frequently used with switch case statement. For example:
 ```java
 package net.javaguides.corejava.controlstatements.switchcluase;
@@ -184,4 +190,20 @@ Output:
 ```
 Its Sunday!!
 ```
-
+## 5. Java Nested switch Statements
+We can use a switch as part of the statement sequence of an outer switch. This is called a nested switch. For example, the following fragment is perfectly valid:
+```java
+switch (count) {
+    case 1:
+        switch (target) { // nested switch
+            case 0:
+                System.out.println("target is zero");
+                break;
+            case 1: // no conflicts with outer switch
+                System.out.println("target is one");
+                break;
+        }
+        break;
+    case 2: // ...
+```
+Here, the case 1: statement in the inner switch does not conflict with the case 1: statement in the outer switch. The count variable is compared only with the list of cases at the outer level. If count is 1, then target is compared with the inner list cases.
