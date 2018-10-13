@@ -1,3 +1,7 @@
+In this quick article, we will learn Java if statement and different types of if statement in Java, which is used to test the condition. It checks boolean condition: true or false. 
+
+There are various types of if statement in java.
+
 1. if Statement
 1. nested if Statement
 1. if-else Statement
