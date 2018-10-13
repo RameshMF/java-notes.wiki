@@ -1,25 +1,7 @@
-In this article, we'll learn everything about different types of operators in Java programming language, their syntax and how to use them with examples.
-
-Operators are special symbols (characters) that carry out operations on operands (variables and values). For example, + is an operator that performs addition.
-
-## The Simple Assignment Operator
-One of the most common operators that you'll encounter is the simple assignment operator "=".
-
-For example,
-```
-int age;
-age = 25;
-```
-The assignment operator assigns the value on its right to the variable on its left. Here, 25 is assigned to the variable age using = operator.
-
-One more example,
-```java
-x = y = z = 100; // set x, y, and z to 100
-```
-This fragment sets the variables x, y, and z to 100 using a single statement
+In this article, we'll learn Arithmetic of operators in Java programming language, their syntax and how to use them with examples.
 
 ## The Arithmetic Operators
-Arithmetic operators are used in mathematical expressions in the same way that they are used in algebra.The following simple example program demonstrates the arithmetic operators. It also illustrates the difference between floating-point division and integer division.
+Arithmetic operators are used in mathematical expressions in the same way that they are used in algebra. The following simple example program demonstrates the arithmetic operators. It also illustrates the difference between floating-point division and integer division.
 ```java
 package net.javaguides.corejava.operators.arithmetic;
 
