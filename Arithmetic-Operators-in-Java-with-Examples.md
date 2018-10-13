@@ -1,4 +1,4 @@
-In this article, we'll learn Arithmetic of operators in Java programming language, their syntax and how to use them with examples.
+In this article, we'll learn Arithmetic operators in Java programming language, their syntax and how to use them with examples.
 
 ## The Arithmetic Operators
 Arithmetic operators are used in mathematical expressions in the same way that they are used in algebra. 
