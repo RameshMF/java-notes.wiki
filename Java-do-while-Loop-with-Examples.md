@@ -1,15 +1,18 @@
 In this quick article, we will discuss how to use a do-while loop with examples. The do-while loop is similar to while loop, however, there is a difference between them: In a while loop, a condition is evaluated before the execution of loop’s body but in a do-while loop, a condition is evaluated after the execution of loop’s body.
 
 The do-while loop always executes its body at least once, because its conditional expression is at the bottom of the loop.
-
-### Syntex
+## Table of contents
+1. do-while Loop Syntex
+1. Simple do-while Loop Example
+1. do-while Loop with Menu Selection Example
+## 1. Syntex
 ```java
 do {
 // body of a loop
 } while (condition);
 ```
 Each iteration of the do-while loop first executes the body of the loop and then evaluates the conditional expression. If this expression is true, the loop will repeat. Otherwise, the loop terminates. As with all of Java’s loops, a condition must be a Boolean expression.
-## Simple do-while Loop Example
+## 2. Simple do-while Loop Example
 ```java
 package net.javaguides.corejava.controlstatements.loops;
 
@@ -22,7 +25,7 @@ public class DoWhileLoopExample {
         } while (n > 0);
     }
 }
-``
+```
 Output:
 ```
 tick 10
@@ -36,10 +39,11 @@ tick 3
 tick 2
 tick 1
 ```
-## do-while Loop with Menu Selection Example
+## 3. do-while Loop with Menu Selection Example
 The do-while loop is especially useful when you process a menu selection because you will usually want the body of a menu loop to execute at least once. 
 
 Consider the following program, which implements a very simple help system for Java’s selection and iteration statements:
+
 ```java
 package net.javaguides.corejava.controlstatements.loops;
 
