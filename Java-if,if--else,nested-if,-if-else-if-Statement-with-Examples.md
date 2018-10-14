@@ -52,7 +52,7 @@ x now greater than y
 ```
 ## Java Nested if Statement
 When there is an if statement inside another if statement then it is called the nested if statement.
-###Syntex
+### Syntex
 ```java
 if(condition_1) {
    Statement1(s);
