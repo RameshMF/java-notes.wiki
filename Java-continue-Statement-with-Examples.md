@@ -2,7 +2,13 @@ In this quick article, we will discuss how and when to use the continue statemen
 
 The continue statement skips the current iteration of a for, while or do-while loop. The unlabeled form skips to the end of the innermost loop's body and evaluates the boolean expression that controls the loop.
 
-Syntax:
+## Table of contents
+1. Flow Diagram of Continue Statement
+2. continue Statement Inside for Loop Example
+3. Using continue Statement in while Loop Example
+4. Using continue Statement in do-while Loop Example
+5. Using continue Statement with Labeled for Loop
+## Syntax
 continue word followed by a semicolon.
 ```java
 continue;
@@ -22,8 +28,7 @@ public class ContinueExample {
     }
 }
 ```
-Output:
-```
+
 This code uses the % operator to check if i is even. If it is, the loop continues without printing a newline. Here is the output from this program:
 ```
 0 1
