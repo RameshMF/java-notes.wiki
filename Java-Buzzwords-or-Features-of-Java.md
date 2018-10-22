@@ -23,13 +23,16 @@ The Java programming language is a high-level language that can be characterized
 * Almost “Everything is an Object” paradigm. All program code and data reside within objects and classes.
 * The object model in Java is simple and easy to extend.
 * Java comes with an extensive set of classes, arranged in packages that can be used in our programs through inheritance.
+* Object-oriented programming (OOPs) is a methodology that simplifies software development and maintenance by providing some rules.
+
 Basic concepts of OOPs are:
-1. Object
-1. Class
-1. Inheritance
-1. Polymorphism
-1. Abstraction
-1. Encapsulation
+
+* Object
+* Class
+* Inheritance
+* Polymorphism
+* Abstraction
+* Encapsulation
 
 ## 3. Distributed
 * Java is designed fa or distributed environment of the Internet. Its used for creating applications on networks.
