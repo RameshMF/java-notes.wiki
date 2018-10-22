@@ -1,7 +1,4 @@
 The Java programming language is a high-level language that can be characterized by all of the following buzzwords:
-The primary objective of Java programming language creation was to make its portable, simple and secure programming language. Apart from this, there are also some excellent features which play an important role in the popularity of this language.
-
-The key considerations were summed up by the Java team in the following list of buzzwords:
 
 1. Simple
 1. Object-oriented
@@ -34,36 +31,36 @@ Basic concepts of OOPs are:
 1. Abstraction
 1. Encapsulation
 
-## Distributed
+## 3. Distributed
 * Java is designed fa or distributed environment of the Internet. Its used for creating applications on networks.
 * Java applications can access remote objects on the Internet as easily as they can do in the local system.
 * Java enables multiple programmers at multiple remote locations to collaborate and work together on a single project.
 * Java is designed for the distributed environment of the Internet because it handles TCP/IP protocols.
-## Compiled and Interpreted
+## 4. Compiled and Interpreted
 * Usually, a computer language is either compiled or Interpreted. Java combines both this approach and makes it a two-stage system.
-* Compiled : Java enables the creation of a cross platform programs by compiling into an intermediate representation called Java Bytecode.
-* Interpreted : Bytecode is then interpreted, which generates machine code that can be directly executed by the machine that provides a Java Virtual machine.
-## Robust
-* It provides many features that make the program execute reliably in variety of environments.
+* Compiled: Java enables the creation of cross-platform programs by compiling into an intermediate representation called Java Bytecode.
+* Interpreted: Bytecode is then interpreted, which generates machine code that can be directly executed by the machine that provides a Java Virtual machine.
+## 5. Robust
+* It provides many features that make the program execute reliably in a variety of environments.
 * Java is a strictly typed language. It checks code both at compile time and runtime.
 * Java takes care of all memory management problems with garbage-collection.
 * Java, with the help of an exception handling, captures all types of serious errors and eliminates any risk of crashing the system.
-## Secure
+## 6. Secure
 * Java provides a “firewall” between a networked application and your computer.
 * When a Java Compatible Web browser is used, downloading can be done safely without fear of viral infection or malicious intent.
 * Java achieves this protection by confining a Java program to the java execution environment and not allowing it to access other parts of the computer.
-## Architecture Neutral
+## 7. Architecture Neutral
 * Java language and Java Virtual Machine helped in achieving the goal of “write once; run anywhere, any time, forever.”
 * Changes and upgrades in operating systems, processors and system resources will not force any changes in Java Programs.
-## Portable
+## 8. Portable
 * Java Provides a way to download programs dynamically to all the various types of platforms connected to the Internet.
 * It helps in generating Portable executable code.
-## High Performance
+## 9. High Performance
 * Java performance is high because of the use of bytecode.
-* The bytecode was used, so that it was easily translated into native machine code.
-## Multithreaded
+* The bytecode was used so that it was easily translated into native machine code.
+## 10. Multithreaded
 * Multithreaded Programs handled multiple tasks simultaneously, which was helpful in creating interactive, networked programs.
 * Java run-time system comes with tools that support multiprocess synchronization used to construct smoothly interactive systems.
-## Dynamic
+## 11. Dynamic
 * Java is capable of linking in new class libraries, methods, and objects.
 * It can also link native methods (the functions written in other languages such as C and C++).
