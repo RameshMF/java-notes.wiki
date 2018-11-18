@@ -142,7 +142,7 @@ Student student = new Student("Ramesh", "BVB");
 Student student2 = new Student("Prakash", "GEC");
 Student student3 = new Student("Pramod", "IIT");
 ```
-2. Using class.forName()
+## 2. Using class.forName()
 Class.forName() will load the class dynamically and it indirectly will give you  “Class class” object. Once the class is loaded we will be using newInstance() method to create the object dynamically.
 
 Let's create a Java object for the Student class here:
@@ -270,7 +270,7 @@ The ClassLoader class has a method loadClass() which loads the class and on top 
 ```java
 Student student = (Student)classLoader.loadClass("net.javaguides.corejava.oops.Student").newInstance();
 ```
-4. Using Object Deserialization
+## 4. Using Object Deserialization
 In this approach, we will be using Serializable interface in java which is a marker interface(method with no body) for serializing a Java Student Object s1 into a text file (sample.txt) and using object deserialization we will be reading and assigning it to a new Student object s2.
 
 ```java
