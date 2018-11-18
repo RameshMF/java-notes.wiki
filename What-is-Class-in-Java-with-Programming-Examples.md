@@ -96,6 +96,8 @@ Field declarations are composed of three components, in order:
 * Zero or more modifiers, such as public or private.
 * The field's type.
 * The field's name.
+
+Read more at http://www.javaguides.net/2018/10/variables-in-java-local-variable-class-variable-instance-variable.html
 ## Access Modifiers
 Java supports four types of access modifiers:
 1. Private
@@ -114,6 +116,8 @@ If a class or its members are declared as protected are only accessible by the c
 
 ### 4. Public Access Modifier
 If a class or its members are declared as public, they can be accessed from any other class regardless of the package boundary. It is comparable to a public place in the real world, such as a company cafeteria that all employees can use irrespective of their department.
+
+Read more at http://www.javaguides.net/2018/10/java-access-modifiers-public-private-protected-default.html
 
 ## Defining Methods
 Here is an example of a typical method declaration:
@@ -136,6 +140,9 @@ More generally, method declarations have six components, in order:
 
 ## Constructors
 In Java, a constructor is a block of codes similar to the method. It is called when an instance of the object is created, and memory is allocated for the object.
+
+Every class has a constructor. If you do not explicitly write a constructor for a class, the Java compiler
+provides a default constructor (without any parameter) for that class.
 
 ### Rules for creating Java constructor
 There are two rules defined for the constructor.
@@ -183,4 +190,47 @@ public class Student {
         this.college = college;
     }
 }
+```
+## More Class Examples in Java
+```java
+public class Circle {
+    private int xPos;
+    private int yPos;
+    private int radius;
+
+    // three overloaded constructors for Circle
+    public Circle(int x, int y, int r) {
+        xPos = x;
+        yPos = y;
+        radius = r;
+    }
+
+    public Circle(int x, int y) {
+        xPos = x;
+        yPos = y;
+        radius = 10; // default radius
+    }
+
+    public Circle() {
+        xPos = 20; // assume some default values for xPos and yPos
+        yPos = 20;
+        radius = 10; // default radius
+    }
+
+    public String toString() {
+        return "center = (" + xPos + "," + yPos + ") and radius = " + radius;
+    }
+
+    public static void main(String[] s) {
+        System.out.println(new Circle());
+        System.out.println(new Circle(50, 100));
+        System.out.println(new Circle(25, 50, 5));
+    }
+}
+```
+Output:
+```
+center = (20,20) and radius = 10
+center = (50,100) and radius = 10
+center = (25,50) and radius = 5
 ```
