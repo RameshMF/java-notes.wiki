@@ -75,7 +75,7 @@ Student student3 = new Student("Pramod", "IIT");
 ```
 Note that we have used new keyword to create Student objects.
 
-## Initializing an Object
+### Initializing an Object
 The new keyword is followed by a call to a constructor, which initializes the new object.
 For example:
 ```java
