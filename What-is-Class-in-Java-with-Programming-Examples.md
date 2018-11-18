@@ -1,4 +1,4 @@
-In this article, we will learn how to create Class in Java with examples. A Class can be defined as a template/blueprint for creating objects which define its state and behavior.
+In this article, we will learn how to declare, create a Class in Java with examples. We will also look into different components classes like member variables, constructors, methods etc. A Class can be defined as a template/blueprint for creating objects which define its state and behavior.
 
 ## What is Class?
 A class is a group of objects which have common properties. It is a template or blueprint from which objects are created. In short, a class is the specification or template of an object.
@@ -9,7 +9,7 @@ and fillColor().
 
 Diagram here
 
-Let's demonstrate how to create Class in Java with example. Here is a Student class:
+Let's demonstrate how to create Class in Java with an example. Here is a Student class:
 ```java
 package net.javaguides.corejava.oops;
 
