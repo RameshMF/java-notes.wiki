@@ -208,15 +208,20 @@ newInstance() method creates a new instance of the class represented by this Cla
 Student student = (Student) clasz.newInstance();
 System.out.println(student);
 ```
-## 3. Using ClassLoader and newInstance() Method
-This is almost similar to that of the above one (class.forName) which load a class dynamically, here we will be using ClassLoader to load the class dynamically.
+## 3. Using newInstance() method of Constructor class 
+Similar to the newInstance() method of Class class, There is one newInstance() method in the java.lang.reflect.Constructor class which we can use to create objects. We can also call a parameterized constructor, and private constructor by using this newInstance() method.
+
+Let's demonstrate this approach by creating Student class object using newInstance() method of java.lang.reflect.Constructor class:
 
 ```java
 package net.javaguides.corejava.oops;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+
 public class Student {
-    private String name;
-    private String college;
+    private String name = "Ramesh";
+    private String college = "ABC";
 
     public Student() {
         super();
@@ -235,6 +240,7 @@ public class Student {
     public void setName(String name) {
         this.name = name;
     }
+
     public String getCollege() {
         return college;
     }
@@ -243,32 +249,26 @@ public class Student {
         this.college = college;
     }
 
-    private static Student getInstance() {
+    public static void main(String args[]) {
+        Constructor < Student > constructor;
         try {
-
-            ClassLoader classLoader = Student.class.getClassLoader();
-            Student student = (Student) classLoader.loadClass("net.javaguides.corejava.oops.Student").newInstance();
-            System.out.println(student);
-            return student;
-        } catch (InstantiationException | IllegalAccessException | ClassNotFoundException e) {
+            constructor = Student.class.getConstructor();
+            Student student = constructor.newInstance();
+            System.out.println(student.getName());
+            System.out.println(student.getCollege());
+        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException |
+            NoSuchMethodException | SecurityException e) {
+            // TODO Auto-generated catch block
             e.printStackTrace();
         }
-        return null;
-    }
 
-    public static void main(String[] args) {
-        System.out.println(getInstance());
     }
 }
 ```
-The below line get the ClassLoader type of object of Test class.
-```java
-ClassLoader classLoader = Student.class.getClassLoader();
+Output:
 ```
-The ClassLoader class has a method loadClass() which loads the class and on top of it we will call the newInstance() method which creates and return the object of an Object type, hence it is typecasted to Test type
-
-```java
-Student student = (Student)classLoader.loadClass("net.javaguides.corejava.oops.Student").newInstance();
+Ramesh
+ABC
 ```
 ## 4. Using Object Deserialization
 In this approach, we will be using Serializable interface in java which is a marker interface(method with no body) for serializing a Java Student Object s1 into a text file (sample.txt) and using object deserialization we will be reading and assigning it to a new Student object s2.
