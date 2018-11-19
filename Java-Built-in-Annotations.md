@@ -1,5 +1,6 @@
-In this article, we’ll talk about the default annotations available in the JDK. In this article, we will explore annotations from the java.lang package.
+In this article, we’ll talk about a set of annotation types are predefined in the Java SE API. Some annotation types are used by the Java compiler, and some apply to other annotations.
 
+## What is Annotations
 Annotations are Java types that are preceded by an “@” symbol.
 
 Java has had annotations ever since the 1.5 release. Since then, they’ve shaped the way we’ve designed our applications.
@@ -13,92 +14,179 @@ Basically, an annotation assigns extra metadata to the source code it’s bound 
 * Modify or examine behavior at runtime
 
 ## Java Built-in Annotations from java.lang Package
-Now that we’ve reviewed the basics, let’s take a look at some annotations that ship with core Java. First, there are several that inform compilation:
+The predefined annotation types defined in java.lang are:
 
-1. Override - Indicates that a method declaration is intended to override a method declaration in a supertype.
 1. Deprecated - A program element annotated @Deprecated is one that programmers are discouraged from using, typically because it is dangerous, or because a better alternative exists.
+1. Override - Indicates that a method declaration is intended to override a method declaration in a supertype.
 1. FunctionalInterface - An informative annotation type used to indicate that an interface type declaration is intended to be a functional interface as defined by the Java Language Specification.
 1. SafeVarargs - A programmer assertion that the body of the annotated method or constructor does not perform potentially unsafe operations on its varargs parameter.
 1. SuppressWarnings - Indicates that the named compiler warnings should be suppressed in the annotated element (and in all program elements contained in the annotated element).
 
-These annotations generate or suppress compiler warnings and errors. Applying them consistently is often a good practice since adding them can prevent future programmer error.
+## @Deprecated
+@Deprecated annotation indicates that the marked element is deprecated and should no longer be used. The compiler generates a warning whenever a program uses a method, class, or field with the @Deprecated annotation. When an element is deprecated, it should also be documented using the Javadoc @deprecated tag.
+
+Example: The use of the at sign (@) in both Javadoc comments and in annotations is not coincidental: they are related conceptually. Also, note that the Javadoc tag starts with a lowercase d and the annotation starts with an uppercase D.
+```java
+   // Javadoc comment follows
+    /**
+     * @deprecated
+     * explanation of why it was deprecated
+     */
+    @Deprecated
+    static void deprecatedMethod() { }
+}
+```
+Read more about at http://www.javaguides.net/2018/11/java-deprecated-annotation.html
+
+Java Doc: https://docs.oracle.com/javase/8/docs/api/java/lang/Deprecated.html
 
 ## @Override
-This annotation indicates that a method declaration is intended to override a method declaration in a supertype. If a method is annotated with this annotation type compilers are required to generate an error message unless at least one of the following conditions hold:
-* The method does override or implement a method declared in a supertype.
-* The method has a signature that is override-equivalent to that of any public method declared in Object.
+@Override annotation informs the compiler that the element is meant to override an element declared in a superclass.
 
 Example:
-
-Read more at https://docs.oracle.com/javase/8/docs/api/java/lang/Override.html
-## @Deprecated
-A program element annotated @Deprecated is one that programmers are discouraged from using, typically because it is dangerous, or because a better alternative exists. Compilers warn when a deprecated program element is used or overridden in non-deprecated code.
-
-Example:
-
-Read more at https://docs.oracle.com/javase/8/docs/api/java/lang/Deprecated.html
-
-## @FunctionalInterface
-
-An informative annotation type used to indicate that an interface type declaration is intended to be a functional interface as defined by the Java Language Specification. 
-
-Conceptually, a functional interface has exactly one abstract method.
-
-Note that instances of functional interfaces can be created with lambda expressions, method references, or constructor references.
-
-Example:
-
-
-Read more at https://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html
-
-## @SafeVarargs
-Java 5 introduced the concept of varargs, or a method parameter of variable length, as well as parameterized types.
-
-Combining these can cause problems for us:
 ```java
-public static <T> T[] unsafe(T... elements) {
-    return elements; // unsafe! don't ever return a parameterized varargs array
+package net.javaguides.annotations;
+
+public class OverrideAnnotationExample {
+    public static void main(String[] args) {
+        BaseClass baseClass = new SubClass();
+        baseClass.test();
+
+        SubClass subClass = new SubClass();
+        subClass.test();
+    }
 }
- 
-public static <T> T[] broken(T seed) {
-    T[] plant = unsafe(seed, seed, seed); // broken! This will be an Object[] no matter what T is
-    return plant;
+
+
+class BaseClass {
+    public void test() {
+        System.out.println("Inside baseclass");
+    }
 }
- 
-public static void plant() {
-   String[] plants = broken("seed"); // ClassCastException
-}
-```
-These problems are tricky for a compiler to confirm, and so it gives warnings whenever the two are combined, like in the case of unsafe:
 
-```java
-warning: [unchecked] Possible heap pollution from parameterized vararg type T
-  public static <T> T[] unsafe(T... elements) {
-```
-This method, if used incorrectly, like in the case of broken, will pollute an Object[] array into the heap instead of the intended type b.
-
-To squash this warning, we can add the @SafeVarargs annotation on final or static methods and constructors.
-
-@SafeVarargs is like @SupressWarnings in that it allows us to declare that a particular compiler warning is a false positive. Once we ensure our actions are safe, we can add this annotation:
-
-```java
-public class Machine<T> {
-    private List<T> versions = new ArrayList<>();
- 
-    @SafeVarargs
-    public final List<T> safe(T... toAdd) {
-        for (T version : toAdd) {
-            versions.add(version);
-        }
+class SubClass extends BaseClass {
+    @Override
+    public void test() {
+        System.out.println("Inside subclass");
     }
 }
 ```
-Safe use of varargs is a tricky concept in and of itself. For more information, Josh Bloch has a great explanation in his book, Effective Java.
+Output:
+```
+Inside subclass
+Inside subclass
+```
+Read more at http://www.javaguides.net/2018/11/java-override-annotation.html
 
+Java Doc: https://docs.oracle.com/javase/8/docs/api/java/lang/Override.html
+
+While it is not required to use this annotation when overriding a method, it helps to prevent errors. If a method marked with @Override fails to correctly override a method in one of its superclasses, the compiler generates an error.
+
+## @FunctionalInterface
+
+The @FunctionalInterface annotation indicates that an interface is a functional interface and contains exactly one abstract method.
+
+Example:
+Let's demonstrates the usage of @FunctionalInterface annotation with examples. Let's create Sayable interface annotated with @FunctionalInterface annotation.
+```java
+@FunctionalInterface  
+interface Sayable{  
+    void say(String msg);   // abstract method   
+}  
+```
+Let's demonstrate a custom functional interface via the main() method.
+```java
+public class FunctionalInterfacesExample {
+
+    public static void main(String[] args) {
+
+        Sayable sayable = (msg) - > {
+            System.out.println(msg);
+        };
+        sayable.say("Say something ..");
+    }
+}
+```
+Read more at http://www.javaguides.net/2018/11/java-functionalinterface-annotation.html
+
+Java Doc: https://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html
+
+## @SafeVarargs
+Java 7 introduced the @SafeVarargs annotation to suppress the unsafe operation warnings that arises when a method is having varargs (variable number of arguments).
+
+@SafeVarargs Annotation Example:
+```java
+package net.javaguides.annotations;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class SafeVarAnnotationExample {
+    @SafeVarargs
+    private void print(List...names) {
+        for (List < String > name: names) {
+            System.out.println(name);
+        }
+    }
+    public static void main(String[] args) {
+        SafeVarAnnotationExample obj = new SafeVarAnnotationExample();
+        List < String > list = new ArrayList < String > ();
+        list.add("Ramesh");
+        list.add("John");
+        obj.print(list);
+    }
+}
+```
+Output:
+```
+[Ramesh, John]
+```
+Java 9 extended the use of @SafeVarargs annotation so read more at http://www.javaguides.net/2018/11/java-safevarargs-annotation.html
 ## @SuppressWarnings
-Indicates that the named compiler warnings should be suppressed in the annotated element (and in all program elements contained in the annotated element). Note that the set of warnings suppressed in a given element is a superset of the warnings suppressed in all containing elements. For example, if you annotate a class to suppress one warning and annotate a method to suppress another, both warnings will be suppressed in the method.
+@SuppressWarnings Annotation indicates that the named compiler warnings should be suppressed in the annotated element (and in all program elements contained in the annotated element).
 
-Read more at https://docs.oracle.com/javase/8/docs/api/java/lang/SuppressWarnings.html
+Example:
+Suppressing warnings on using unchecked generic types operations:
+```
+@SuppressWarnings("unchecked")
+void uncheckedGenerics() {
+    List words = new ArrayList();
+ 
+    words.add("hello"); // this causes unchecked warning
+}
+```
+Read more at http://www.javaguides.net/2018/08/java-suppresswarnings-annotation.html
+Java Doc:https://docs.oracle.com/javase/8/docs/api/java/lang/SuppressWarnings.html
+
+## Annotations That Apply to Other Annotations
+Annotations that apply to other annotations are called meta-annotations. There are several meta-annotation types defined in java.lang.annotation.
+
+### @Retention
+@Retention annotation specifies how the marked annotation is stored:
+
+* RetentionPolicy.SOURCE – The marked annotation is retained only in the source level and is ignored by the compiler.
+* RetentionPolicy.CLASS – The marked annotation is retained by the compiler at compile time, but is ignored by the Java Virtual Machine (JVM).
+* RetentionPolicy.RUNTIME – The marked annotation is retained by the JVM so it can be used by the runtime environment.
+### @Documented 
+@Documented annotation indicates that whenever the specified annotation is used those elements should be documented using the Javadoc tool. (By default, annotations are not included in Javadoc.) For more information, see the Javadoc tools page.
+
+### @Target 
+@Target annotation marks another annotation to restrict what kind of Java elements the annotation can be applied to. A target annotation specifies one of the following element types as its value:
+
+* ElementType.ANNOTATION_TYPE can be applied to an annotation type.
+* ElementType.CONSTRUCTOR can be applied to a constructor.
+* ElementType.FIELD can be applied to a field or property.
+* ElementType.LOCAL_VARIABLE can be applied to a local variable.
+* ElementType.METHOD can be applied to a method-level annotation.
+* ElementType.PACKAGE can be applied to a package declaration.
+* ElementType.PARAMETER can be applied to the parameters of a method.
+* ElementType.TYPE can be applied to any element of a class.
+### @Inherited 
+@Inherited annotation indicates that the annotation type can be inherited from the super class. (This is not true by default.) When the user queries the annotation type and the class has no annotation for this type, the class' superclass is queried for the annotation type. This annotation applies only to class declarations.
+
+### @Repeatable
+@Repeatable annotation, introduced in Java SE 8, indicates that the marked annotation can be applied more than once to the same declaration or type use.
 
 ## Reference
 https://docs.oracle.com/javase/8/docs/api/java/lang/package-summary.html
+https://docs.oracle.com/javase/tutorial/java/annotations/predefined.html
