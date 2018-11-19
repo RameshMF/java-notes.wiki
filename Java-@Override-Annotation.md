@@ -28,6 +28,7 @@ class BaseClass {
 }
 
 class SubClass extends BaseClass {
+    @Override
     public void test() {
         System.out.println("Inside subclass");
     }
