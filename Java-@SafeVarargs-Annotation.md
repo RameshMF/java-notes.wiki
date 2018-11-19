@@ -37,7 +37,7 @@ Output:
 ```
 Java 9 extended the use of @SafeVarargs annotation, it can now used with private methods as well. This is because private methods cannot be overridden. Earlier this annotation was limited to the final or static methods, or constructors but now it can be used with private methods.
 
-Java 9 Example – When we do not use @SafeVarargs annotation?
+## Java 9 Example – When we do not use @SafeVarargs annotation?
 ```java
 package net.javaguides.annotations;
 
