@@ -1,4 +1,4 @@
-In this quick article, we will discuss different ways to iterate over a Map in Java. Iterating or looping a Map is a common task in a day to day project work so in this article, I would like to demonstrate different ways to iterate over a Set using JDK 7 and 8.
+In this quick article, we will discuss different ways to iterate over a Map in Java. Iterating or looping a Map is a common task in a day to day project work so in this article, I would like to demonstrate different ways to iterate over a Map using JDK 7 and 8.
 
 ## java.util.Map<Integer, String>
 
