@@ -54,16 +54,26 @@ public class Java8SortMapExample {
         System.out.println("map before sorting: " + courseMap);
 
         // let's sort this map by keys first
-        Map < String, Integer > sorted = courseMap.entrySet().stream().sorted(comparingByKey())
+        Map < String, Integer > sorted = courseMap.entrySet()
+            .stream()
+            .sorted(comparingByKey())
             .collect(toMap(e - > e.getKey(), e - > e.getValue(), (e1, e2) - > e2, LinkedHashMap::new));
 
         // above code can be cleaned a bit by using method reference
-        sorted = courseMap.entrySet().stream().sorted(comparingByKey())
+        sorted = courseMap
+            .entrySet()
+            .stream()
+            .sorted(comparingByKey())
             .collect(toMap(Map.Entry::getKey, Map.Entry::getValue, (e1, e2) - > e2, LinkedHashMap::new));
 
-        sorted = courseMap.entrySet().stream().sorted(Collections.reverseOrder(Map.Entry.comparingByKey()))
+        System.out.println("sort map in ascending order : " + sorted);
+
+        sorted = courseMap
+            .entrySet()
+            .stream()
+            .sorted(Collections.reverseOrder(Map.Entry.comparingByKey()))
             .collect(toMap(Map.Entry::getKey, Map.Entry::getValue, (e1, e2) - > e2, LinkedHashMap::new));
-        System.out.println("map after sorting by keys in descending order: " + sorted);
+        System.out.println("sort map in descending order: " + sorted);
     }
 }
 ```
