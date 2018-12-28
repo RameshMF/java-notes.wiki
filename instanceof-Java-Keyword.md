@@ -132,3 +132,6 @@ Output:
 ```
 true
 ```
+
+
+https://www.javatpoint.com/downcasting-with-instanceof-operator
