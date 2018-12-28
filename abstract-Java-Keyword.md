@@ -13,19 +13,10 @@ Abstract Class Definition Rules:
 * Abstract classes may not be marked as private or final.
 * An abstract class that extends another abstract class inherits all of its abstract methods as its own abstract methods.
 * The first concrete class that extends an abstract class must provide an implementation for all of the inherited abstract methods.
-Example :
+
+Example: In this example, let's create an abstract Animals class with an abstract sound() method, the Dog and Cat classes extends Animals class and provide their own implementation to sound() method. 
+
 ```java
-public class AbstractClassCompleteExample {
-
-    public static void main(String[] args) {
-         Animals animals = new Cat();
-         animals.sound();
-  
-         animals = new Dog();
-         animals.sound();
-    }
-}
-
 abstract class Animals{
     private String name;
  
@@ -51,6 +42,17 @@ class Dog extends Animals {
     @Override
     void sound() {
          System.out.println("Woof Woof ........");
+    }
+}
+
+public class AbstractClassCompleteExample {
+
+    public static void main(String[] args) {
+         Animals animals = new Cat();
+         animals.sound();
+  
+         animals = new Dog();
+         animals.sound();
     }
 }
 ```
