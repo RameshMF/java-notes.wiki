@@ -14,7 +14,8 @@ Abstract Class Definition Rules:
 * An abstract class that extends another abstract class inherits all of its abstract methods as its own abstract methods.
 * The first concrete class that extends an abstract class must provide an implementation for all of the inherited abstract methods.
 
-Example: In this example, let's create an abstract Animals class with an abstract sound() method, the Dog and Cat classes extends Animals class and provide their own implementation to sound() method. 
+### Animal hierarchy example
+In this example, let's create an abstract Animals class with an abstract sound() method, the Dog and Cat classes extends Animals class and provide their own implementation to sound() method. 
 
 ```java
 abstract class Animals{
@@ -53,6 +54,94 @@ public class AbstractClassCompleteExample {
   
          animals = new Dog();
          animals.sound();
+    }
+}
+```
+### Shapes Examples
+Let's create an abstract DrawObject class with draw() and resize() methods. Each nonabstract subclass of GraphicObject, such as Circle and Rectangle, must provide implementations for the draw and resize methods:
+```java
+package com.javaguides.corejava.keywords.abstractkeyword;
+
+public class AbstractKeywordShapesExample {
+    public static void main(final String[] args) {
+        final DrawObject circle = new Circle(10, 20);
+        final DrawObject line = new Line(10, 20);
+        final DrawObject reactangle = new Reactangle(10, 20);
+        circle.draw();
+        line.draw();
+        reactangle.draw();
+    }
+
+}
+
+
+abstract class DrawObject {
+    int x, y;
+
+    public DrawObject(final int x, final int y) {
+        super();
+        this.x = x;
+        this.y = y;
+    }
+
+    void moveTo(final int newX, final int newY) {
+        System.out.println(" move GraphicObjects points :: " + newX + " " + newY);
+    }
+
+    abstract void draw();
+
+    abstract void resize();
+}
+
+class Rectangle extends DrawObject {
+
+    public Rectangle(final int x, final int y) {
+        super(x, y);
+    }
+
+    @Override
+    void draw() {
+        System.out.println("Draw Reactangle");
+    }
+
+    @Override
+    void resize() {
+        // TODO Auto-generated method stub
+    }
+
+}
+
+class Line extends DrawObject {
+
+    public Line(final int x, final int y) {
+        super(x, y);
+    }
+
+    @Override
+    void draw() {
+        System.out.println("Draw Line");
+    }
+
+    @Override
+    void resize() {
+
+    }
+}
+
+class Circle extends DrawObject {
+
+    public Circle(final int x, final int y) {
+        super(x, y);
+    }
+
+    @Override
+    void draw() {
+        System.out.println("Draw Circle");
+    }
+
+    @Override
+    void resize() {
+
     }
 }
 ```
