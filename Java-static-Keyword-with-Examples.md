@@ -64,6 +64,8 @@ Note that, all the students have the same college "ABC".
 ## 2. Java static methods
 The static Methods can access class variables(static variables) without using an object(instance) of the class, however non-static methods and non-static variables can only be accessed using objects.
 
+We cannot override static methods. Static methods are belogs to class, not belongs to object. Inheritance will not be applicable for class members
+
 ### Key points
 * A static method belongs to the class rather than the object of a class.
 * A static method can be invoked without the need for creating an instance of a class.
