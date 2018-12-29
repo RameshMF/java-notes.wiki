@@ -96,15 +96,34 @@ public interface Runnable {
     public abstract void run();
 }
 ```
+
 ## What is Javadoc?
 Javadoc is a tool which comes with JDK and it is used for generating Java code documentation in HTML format from Java source code, which requires documentation in a predefined format.
 
 ## The javadoc Tags
 The javadoc utility recognizes the following tags:
 
-diagram here
+1. @author - Identifies the author.
+1. {@code} - Displays information as-is, without processing HTML styles, in code font.
+1. @deprecated - Specifies that a program element is deprecated.
+1. {@docRoot} - Specifies the path to the root directory of the current documentation.
+1. @exception - Identifies an exception thrown by a method or constructor.
+1. {@inheritDoc} - Inherits a comment from the immediate superclass.
+1. {@link} - Inserts an in-line link to another topic.
+1. {@linkplain} - Inserts an in-line link to another topic, but the link is displayed in a plain text font.
+1. {@literal} - Displays information as-is, without processing HTML styles.
+1. @param - Documents a parameter.
+1. @return - Documents a method’s return value.
+1. @see - Specifies a link to another topic.
+1. @serial - Documents a default serializable field.
+1. @serialData - Documents the data written by the writeObject( ) or writeExternal( ) methods.
+1. @serialField - Documents an ObjectStreamField component.
+1. @since - States the release when a specific change was introduced.
+1. @throws - Same as @exception.
+1. {@value} - Displays the value of a constant, which must be a static field.
+1. @version - Specifies the version of a class.
 
-Let's learn more about Java code documentation comments.
+Document tags that begin with an “at” sign (@) are called stand-alone tags (also called block tags), and they must be used on their own line. Tags that begin with a brace, such as {@code}, are called in-line tags, and they can be used within a larger description. You may also use other, standard HTML tags in a documentation comment Let's learn more about Java code documentation comments.
 
 ## The General Form of a Documentation Comment
 After the beginning /**, the first line or lines become the main description of your class, interface, field, constructor, or method. After that, you can include one or more of the various @ tags. Each @ tag must start at the beginning of a new line or follow one or more asterisks (*) that are at the start of a line. 
