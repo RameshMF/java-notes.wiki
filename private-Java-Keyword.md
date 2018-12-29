@@ -16,3 +16,5 @@ diagram here
 * A private (inner) class, method or field may only be referenced from within the class in which it is declared. It is not visible outside the class or to subclasses.
 
 * The default access for all class members is package access, meaning that unless a specific access control modifier is present the class members are accessible from within any class in the same package.
+
+Read more at http://www.javaguides.net/2018/10/java-access-modifiers-public-private-protected-default.html
