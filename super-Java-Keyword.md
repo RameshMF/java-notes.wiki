@@ -3,8 +3,8 @@ In this article, we will discuss super keyword and it's usage with lots of examp
 Super keyword in Java is a reference variable that is used to refer parent class object. 
 
 The super has two general forms:
-* The first calls the superclass’ constructor. 
-* The second is used to access a member of the superclass that has been hidden by a member of a subclass.
+* The first calls the superclass constructor. 
+* The second is used to access a methods or instance variables of the superclass that has been hidden by a member of a subclass.
 
 ## Using super to Call Superclass Constructors
 A subclass can call a constructor defined by its superclass by use of the following form of super:
