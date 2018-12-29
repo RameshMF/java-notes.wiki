@@ -11,3 +11,8 @@ We can’t create subclasses to that class which has only private constructors.
 Below diagram demonstrates the usage of private access modifier and it's visibility:
 
 diagram here
+
+## Summary
+* A private (inner) class, method or field may only be referenced from within the class in which it is declared. It is not visible outside the class or to subclasses.
+
+* The default access for all class members is package access, meaning that unless a specific access control modifier is present the class members are accessible from within any class in the same package.
