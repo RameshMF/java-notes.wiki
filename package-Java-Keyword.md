@@ -19,7 +19,7 @@ package pkg1[.pkg2[.pkg3]];
 ```
 ## package Java Keyword Examples
 In below example, we are using package keyword to refer different packages inside Demo class.
-```
+```java
 package java.lang;
 package java.util;
 
