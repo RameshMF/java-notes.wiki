@@ -8,34 +8,102 @@ The left side is the instance and right side is the Class name. Java instanceof 
 
 The instanceof in Java is also known as type comparison operator because it compares the instance with type. It returns either true or false. If we apply the instanceof operator with any variable that has a null value, it returns false.
 
+
 ## instanceof Java Keyword Example
 ```java
 package com.javaguides.corejava.keywords.instanceofkeyword;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
-
+/**
+ * Class demonstrates the usage of instanceof keyword
+ * @author Ramesh Fadatare
+ *
+ */
 public class InstanceOfKeyword {
 
+    public static void main(String[] args) {
+        Pizza pizza = new VegPizza();
+        Pizza nonPizza = new NonVegPizza();
+        test(pizza);
+        test(nonPizza);
+    }
+
+    private static void test(Pizza pizza) {
+        if (pizza instanceof VegPizza) {
+            pizza.bake();
+        }
+
+        if (pizza instanceof NonVegPizza) {
+            pizza.bake();
+        }
+    }
+}
+
+interface Pizza {
+    public void bake();
+}
+
+class VegPizza implements Pizza {
+
+    @Override
+    public void bake() {
+        System.out.println("Bake Veg Pizza");
+    }
+}
+
+class NonVegPizza implements Pizza {
+
+    @Override
+    public void bake() {
+        System.out.println("Bake Non-Veg Pizza");
+    }
+}
+```
+Output:
+```
+Bake Veg Pizza
+Bake Non-Veg Pizza
+```
+Note that usage of instanceof keyword:
+```
+    private static void test(Pizza pizza) {
+        if (pizza instanceof VegPizza) {
+            pizza.bake();
+        }
+
+        if (pizza instanceof NonVegPizza) {
+            pizza.bake();
+        }
+    }
+```
+## Understanding Real use of instanceof in Java
+Let's see the real use of instanceof keyword by the example given below.
+```java
+package com.javaguides.corejava.keywords.instanceofkeyword;
+
+public class InstanceOfKeyword2 {
     public static void main(String[] args) {
         Operations addOperation = new AddOperation();
         Operations subOperation = new SubOperation();
         Operations mulOperation = new MultiplyOperation();
         Operations divOperation = new AddOperation();
 
-        System.out.println(addOperation instanceof Operations);
-        System.out.println(subOperation instanceof Operations);
-        System.out.println(mulOperation instanceof Operations);
-        System.out.println(divOperation instanceof Operations);
+        Calculate calculate = new Calculate();
 
-        System.out.println(addOperation instanceof Object);
+        calculate.process(addOperation);
+        calculate.process(subOperation);
+        calculate.process(mulOperation);
+        calculate.process(divOperation);
 
-        System.out.println(new AddOperation() instanceof Operations);
+        System.out.println(addOperation instanceof Operations); // true
+        System.out.println(subOperation instanceof Operations); // true
+        System.out.println(mulOperation instanceof Operations); // true
+        System.out.println(divOperation instanceof Operations); // true
 
+        System.out.println(addOperation instanceof Object); // true
+
+        System.out.println(new AddOperation() instanceof Operations); // true
     }
 }
-
 
 interface Operations {
     public int doOperation(int num1, int num2);
@@ -72,20 +140,30 @@ class DivisionOperation implements Operations {
         return (num1 / num2);
     }
 }
-```
-Note that instanceof keyword with above class objects, we will see following results:
-```
-System.out.println(addOperation instanceof Operations); // true
-System.out.println(subOperation instanceof Operations); // true
-System.out.println(mulOperation instanceof Operations); // true
-System.out.println(divOperation instanceof Operations); // true
 
-System.out.println(addOperation instanceof Object); // true
+class Calculate {
 
-System.out.println(new AddOperation() instanceof Operations); // true
+    public void process(Operations operations) {
+        if (operations instanceof AddOperation) {
+            operations.doOperation(1, 2);
+        }
+
+        if (operations instanceof SubOperation) {
+            operations.doOperation(2, 1);
+        }
+
+        if (operations instanceof MultiplyOperation) {
+            operations.doOperation(2, 2);
+        }
+
+        if (operations instanceof DivisionOperation) {
+            operations.doOperation(2, 1);
+        }
+    }
+}
 ```
 ## Java instanceof with array
-Java array are also Object, but instanceof operator works differently when it’s used with an array. For example:
+Java arrays are also Object, but instanceof operator works differently when it’s used with an array. For example:
 ```java
 // Java instanceof with array
 
@@ -132,6 +210,3 @@ Output:
 ```
 true
 ```
-
-
-https://www.javatpoint.com/downcasting-with-instanceof-operator
