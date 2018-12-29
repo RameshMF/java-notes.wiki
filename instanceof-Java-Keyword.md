@@ -75,7 +75,7 @@ Note that usage of instanceof keyword:
         }
     }
 ```
-## Understanding Real use of instanceof in Java
+## instanceof Keyword Example -Use Case 2
 Let's see the real use of instanceof keyword by the example given below.
 ```java
 package com.javaguides.corejava.keywords.instanceofkeyword;
