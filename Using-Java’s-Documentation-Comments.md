@@ -209,3 +209,45 @@ Enter value to be squared:
 2
 Squared value is 4.0
 ```
+## Javadoc Generation
+In order to generate our Javadoc pages, we’ll want to take a look at the command line tool that ships with the JDK, and the Maven plugin.
+
+### Javadoc Command Line Tool
+The Javadoc command line tool is very powerful but has some complexity attached to it.
+
+Running the commJavadocadoc without any options or parameters will result in an error and output parameters it expects.
+
+We’ll need to at least specify what package or class we want documentation to be generated for.
+
+Let’s open a command line and navigate to the project directory.
+
+Assuming the classes are all in the src folder in the project directory:
+```java
+$ javadoc -d doc src\*
+```
+This will generate documentation in a directory called doc as specified with the –d flag. If multiple packages or files exist, we’d need to provide all of them.
+
+### Javadoc With Maven Plugin
+We can also make use of the Maven Javadoc plugin:
+```xml
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.0.0</version>
+            <configuration>
+                <source>1.8</source>
+                <target>1.8</target>
+            </configuration>
+            <tags>
+            ...
+            </tags>
+        </plugin>
+    </plugins>
+</build>
+```
+In the base directory of the project, we run the command to generate our Javadocs to a directory in target\site:
+```
+$ mvn javadoc:javadoc
+```
