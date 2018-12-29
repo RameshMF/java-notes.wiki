@@ -64,7 +64,7 @@ Bake Veg Pizza
 Bake Non-Veg Pizza
 ```
 Note that usage of instanceof keyword:
-```
+```java
     private static void test(Pizza pizza) {
         if (pizza instanceof VegPizza) {
             pizza.bake();
