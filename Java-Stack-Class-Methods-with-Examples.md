@@ -234,7 +234,7 @@ Output:
 ```
 Non-Empty stack addAll Operation : true
 Non-Empty stack : [Java, JEE, C, C++, Spring, Hibernate]
-``
+```
 ## Java Stack to List Example
 Let us explore on “How to create a List object with a Stack of strings” here.
 ```java
