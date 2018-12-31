@@ -22,7 +22,7 @@ diagram here
 
 The final keyword may be applied to a method, indicating the method may not be overridden in any subclass.
 
-## Java final method example
+### Java final method example
 The below diagram demonstrates that the final method can't be overridden which will result in compile time error.
 
 diagram here
@@ -32,13 +32,13 @@ diagram here
 
 The final keyword may be applied to a class, indicating the class may not be extended (subclassed).
 
-## Java final class example
+### Java final class example
 The below diagram demonstrates that the final class can't be extended which will result in compile time error.
 
 diagram here
 
 ## What is blank or uninitialized final variable?
-A final variable that is not initialized at the time of declaration is known an as blank final variable.
+A final variable that is not initialized at the time of declaration is known an as a blank final variable.
 
 If you want to create a variable that is initialized at the time of creating an object and once initialized may not be changed, it is useful. For example PAN CARD number of an employee.
 
