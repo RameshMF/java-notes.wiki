@@ -155,7 +155,7 @@ Abstract Method Definition Rules:
 * Abstract methods must not provide a method body/implementation in the abstract class for which is it declared.
 * Implementing an abstract method in a subclass follows the same rules for overriding a method. 
 Example: The below AbstractShape class contains two abstract methods - draw() and moveTo();
-```
+```java
 abstract class AbstractShape{
     abstract void draw();
     abstract void moveTo(double deltaX, double deltaY);
