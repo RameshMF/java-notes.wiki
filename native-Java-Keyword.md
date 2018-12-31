@@ -6,8 +6,41 @@
 ## native Java Keyword Example
 The following example shows a class with a method declared as native:
 
+### 1. Main.java
+Let's create a Java Main.java class:
 ```java
-public class NativeExample {
-    public native void fastCopyFile(String sourceFile, String destFile);
+public class Main {
+    public native int square(int i);
+    public static void main(String[] args) {
+        System.loadLibrary("Main");
+        System.out.println(new Main().square(2));
+    }
 }
 ```
+### 2. Main.c:
+Let's create sample code in C languange.
+```
+#include <jni.h>
+#include "Main.h"
+
+JNIEXPORT jint JNICALL Java_Main_square(
+    JNIEnv *env, jobject obj, jint i) {
+  return i * i;
+}
+```
+### 3. Compile and run:
+```
+sudo apt-get install build-essential openjdk-7-jdk
+export JAVA_HOME='/usr/lib/jvm/java-7-openjdk-amd64'
+javac Main.java
+javah -jni Main
+gcc -shared -fpic -o libMain.so -I${JAVA_HOME}/include \
+  -I${JAVA_HOME}/include/linux Main.c
+java -Djava.library.path=. Main
+```
+Output:
+```
+4
+```
+## References
+https://stackoverflow.com/questions/6101311/what-is-the-native-keyword-in-java-for
