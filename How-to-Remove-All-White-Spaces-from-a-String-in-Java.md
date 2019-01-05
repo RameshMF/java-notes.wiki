@@ -8,7 +8,7 @@ Let's write a Java method with logic to remove all white spaces.
 ### Logical steps 
 1. Iterate over each character of a given String.
 2. Check each character with white space using built-in Character.isWhitespace(c) method.
-3. If white space does not present in given String then append to StringBuilder instance.
+3. If the character is not a white space then append a character to StringBuilder instance.
 4. Finally, return String via calling toString() method on StringBuilder instance.
 
 ```java
