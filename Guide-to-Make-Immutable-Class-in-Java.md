@@ -9,21 +9,20 @@ Immutable objects don’t expose any way for other objects to modify their state
 1. Real World examples
 1. What are the advantages of immutability?
 1. Example how to make class Immutable?
-1. Immutable class with the mutable field in it.
-1. Immutable class with collections as a field in it.
+1. Passing Mutable Objects to Immutable Class
 
-## What is Immutable Class or Immutable Object?
+## 1. What is Immutable Class or Immutable Object?
 An immutable class is simply a class whose instances cannot be modified. All of the information contained in each instance is provided when it is created and is fixed for the lifetime of the object.
 
 For example, String is an immutable class and once instantiated its value never changes.
 
-## Usage of Immutable Classes
+## 2. Usage of Immutable Classes
 
 One major benefit of the immutable class is that it is inherently thread-safe, so you don’t need to worry about thread safety in case of multi-threaded environment.
 
 With immutable classes, states are never modified; every modification of a state results in a new instance, hence each thread would use a different instance and developers wouldn’t worry about concurrent modifications.
 
-## Rules to make a class immutable
+## 3. Rules to make a class immutable
 1. To make a class immutable, we need to follow these rules:
 1. Declare the class as final so it can’t be extended.
 1. Make all fields private so that direct access is not allowed.
@@ -46,13 +45,13 @@ Check out few real-world examples of immutable classes in Java core library:
 * java.awt.Cursor - representing the bitmap for the mouse cursor (here too, some subclasses may be mutable or depending on outer factors)
 * java.util.Locale - representing a specific geographical, political, or cultural region.
 * java.util.UUID - a as much as possible globally unique identifier
-## What are the advantages of immutability?
+## 4. What are the advantages of immutability?
 * Immutable objects are automatically thread-safe, the overhead caused due to use of synchronization is avoided.
 * Once created the state of the immutable object cannot be changed so there is no possibility of them getting into an inconsistent state.
 * The references to the immutable objects can be easily shared or cached without having to copy or clone them as their state cannot be changed ever after construction.
 * The best use of the immutable objects is as the keys of a map.
 
-## Example how to make class Immutable
+## 5. Example how to make class Immutable
 Let's apply above rules and make the Complex class as an Immutable class.Note that this is a simple immutable class. In next example, we will see different scenarios using immutable class.
 ```java
 public final class Complex {
@@ -114,7 +113,7 @@ public final class Complex {
 }
 ```
 The above class is a very simple immutable class which doesn’t hold any mutable object and never expose its fields in any way; these type of classes are normally used for caching purposes.
-## Passing Mutable Objects to Immutable Class
+## 6. Passing mutable objects to immutable class
 Now, let’s complicate our example a bit, we create a mutable class called Address and add it as a field to Employee immutable class:
 
 ```java
@@ -206,99 +205,4 @@ Output:
 ```
 Before changes to object :: EmployeeImutableObjectExample [name=ramesh, id=200, address=Address [id=100, address=pune]]
 After changes to object :: EmployeeImutableObjectExample [name=ramesh, id=200, address=Address [id=100, address=pune]]
-```
-## Passing Collections as Field into Immutable Class
-```java
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-
-public final class ComapnyMutableObjectExample {
-    private final String name;
-    private final int id;
-    private final List < Employee > employees;
-
-    public ComapnyMutableObjectExample(String name, int id, List < Employee > employees) throws CloneNotSupportedException {
-        super();
-        this.name = name;
-        this.id = id;
-        this.employees = employees;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public List < Employee > getEmployees() {
-
-        // Immutable
-        return Collections.unmodifiableList(new ArrayList < > (employees));
-
-        // Mutable
-        //return employees;
-    }
-
-    public static void main(String[] args) throws CloneNotSupportedException {
-        final List < Employee > employees = Arrays.asList(new Employee("ramesh", 100, "pune"), new Employee("ramesh", 100, "bengalore"));
-        final ComapnyMutableObjectExample example = new ComapnyMutableObjectExample("Saama", 12, employees);
-
-        System.out.println(example.toString());
-        for (final Iterator iterator = employees.iterator(); iterator.hasNext();) {
-            final Employee employee = (Employee) iterator.next();
-            employee.setAddress("miraj");
-        }
-        System.out.println(example.toString());
-        //System.out.println(example.clone());
-    }
-
-    @Override
-    public String toString() {
-        return "ComapnyMutableObjectExample [name=" + name + ", id=" + id + ", employees=" +
-            employees + "]";
-    }
-
-}
-
-
-class Employee {
-    private String name;
-    private int id;
-    private String address;
-
-
-    public Employee(String name, int id, String address) {
-        super();
-        this.name = name;
-        this.id = id;
-        this.address = address;
-    }
-    public String getName() {
-        return name;
-    }
-    public void setName(String name) {
-        this.name = name;
-    }
-    public int getId() {
-        return id;
-    }
-    public void setId(int id) {
-        this.id = id;
-    }
-    public String getAddress() {
-        return address;
-    }
-    public void setAddress(String address) {
-        this.address = address;
-    }
-    @Override
-    public String toString() {
-        return "Employee [name=" + name + ", id=" + id + ", address=" + address + "]";
-    }
-}
 ```
