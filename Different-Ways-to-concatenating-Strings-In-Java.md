@@ -1,8 +1,17 @@
 In this article, we will discuss several ways of concatenating Strings in Java and also outline some common pitfalls and bad practices.
 
 String concatenation is the process of joining two or more small String to create a big String. For example, you can create a full name by concatenating first and last name of a person.
-
+## Different Ways to concatenating Strings In Java
 1. Using StringBuilder
+2. Addition(+) Operator
+3. Using String.concat() Method
+4. Using String.join() Method (Java 8+)
+5. Using StringJoiner Class (Java 8+)
+6. Using Arrays.toString() Method
+
+Let's discuss the above different ways to concatenating Strings in Java.
+
+## 1. Using StringBuilder
 StringBuilder class provides append() method which is used to append the specified string to this character sequence.
 Let’s build a quick example of String concatenation using the StringBuilder class:
 ```java
@@ -32,7 +41,7 @@ Internally, StringBuilder maintains a mutable array of characters. In our code s
 
 It’s also worth noting that the StringBuffer class is the synchronized version of StringBuilder. Although synchronization is often synonymous with thread safety, it’s not recommended for use in multithreaded applications due to StringBuffer’s builder pattern.
 
-## 2. + Operator
+## 2. Addition(+) Operator
 This is the same operator that results in the addition of numbers and is overloaded to concatenate when applied to Strings.
 
 If you have more string concatenation operations, then prefer using StringBuilder object over the + operator. 
