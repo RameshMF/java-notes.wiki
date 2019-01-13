@@ -16,6 +16,18 @@ An immutable class is simply a class whose instances cannot be modified. All of 
 
 For example, String is an immutable class and once instantiated its value never changes.
 
+Once string object is initialized its value cannot be modified. Operations like trim(), substring(), replace() always return a new instance and don’t affect the current instance, that’s why we usually call trim() as the following:
+```java
+String str = "JavaGuides";
+str = str .trim();
+```
+Another example from JDK is the wrapper classes like Integer, Float, Boolean etc these classes don’t modify their state, however, they create a new instance each time you try to modify them.
+```java
+Integer a = 6;
+a += 6;
+```
+After calling a += 6, a new instance is created holding the value: 12 and the first instance is lost.
+
 ## 2. Usage of Immutable Classes
 
 One major benefit of the immutable class is that it is inherently thread-safe, so you don’t need to worry about thread safety in case of multi-threaded environment.
