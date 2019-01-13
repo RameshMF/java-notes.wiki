@@ -7,9 +7,9 @@ Immutable objects don’t expose any way for other objects to modify their state
 1. Usage of Immutable Classes.
 1. Rules to make a class immutable.
 1. Real World examples
-1. What are the advantages of immutability?
 1. Example how to make class Immutable?
-1. Passing Mutable Objects to Immutable Class
+1. Passing mutable objects to immutable class
+1. What are the advantages of immutability?
 
 ## 1. What is Immutable Class or Immutable Object?
 An immutable class is simply a class whose instances cannot be modified. All of the information contained in each instance is provided when it is created and is fixed for the lifetime of the object.
@@ -22,15 +22,7 @@ One major benefit of the immutable class is that it is inherently thread-safe, s
 
 With immutable classes, states are never modified; every modification of a state results in a new instance, hence each thread would use a different instance and developers wouldn’t worry about concurrent modifications.
 
-## 3. Rules to make a class immutable
-1. To make a class immutable, we need to follow these rules:
-1. Declare the class as final so it can’t be extended.
-1. Make all fields private so that direct access is not allowed.
-1. Don’t provide setter methods for variables
-1. Make all mutable fields final so that it’s value can be assigned only once.
-1. Initialize all the fields via a constructor performing a deep copy.
-1. Perform cloning of objects in the getter methods to return a copy rather than returning the actual object reference.
-
+## 3. Real-world examples
 Check out few real-world examples of immutable classes in Java core library:
 * java.lang.String
 * The wrapper classes for the primitive types:  java.lang.Integer, java.lang.Byte, java.lang.Character, java.lang.Short, java.lang.Boolean, java.lang.Long, java.lang.Double, java.lang.Float
@@ -45,11 +37,15 @@ Check out few real-world examples of immutable classes in Java core library:
 * java.awt.Cursor - representing the bitmap for the mouse cursor (here too, some subclasses may be mutable or depending on outer factors)
 * java.util.Locale - representing a specific geographical, political, or cultural region.
 * java.util.UUID - a as much as possible globally unique identifier
-## 4. What are the advantages of immutability?
-* Immutable objects are automatically thread-safe, the overhead caused due to use of synchronization is avoided.
-* Once created the state of the immutable object cannot be changed so there is no possibility of them getting into an inconsistent state.
-* The references to the immutable objects can be easily shared or cached without having to copy or clone them as their state cannot be changed ever after construction.
-* The best use of the immutable objects is as the keys of a map.
+
+## 4. Rules to make a class immutable
+1. To make a class immutable, we need to follow these rules:
+1. Declare the class as final so it can’t be extended.
+1. Make all fields private so that direct access is not allowed.
+1. Don’t provide setter methods for variables
+1. Make all mutable fields final so that it’s value can be assigned only once.
+1. Initialize all the fields via a constructor performing a deep copy.
+1. Perform cloning of objects in the getter methods to return a copy rather than returning the actual object reference.
 
 ## 5. Example how to make class Immutable
 Let's apply above rules and make the Complex class as an Immutable class.Note that this is a simple immutable class. In next example, we will see different scenarios using immutable class.
@@ -206,3 +202,8 @@ Output:
 Before changes to object :: EmployeeImutableObjectExample [name=ramesh, id=200, address=Address [id=100, address=pune]]
 After changes to object :: EmployeeImutableObjectExample [name=ramesh, id=200, address=Address [id=100, address=pune]]
 ```
+## 7. What are the advantages of immutability?
+* Immutable objects are automatically thread-safe, the overhead caused due to use of synchronization is avoided.
+* Once created the state of the immutable object cannot be changed so there is no possibility of them getting into an inconsistent state.
+* The references to the immutable objects can be easily shared or cached without having to copy or clone them as their state cannot be changed ever after construction.
+* The best use of the immutable objects is as the keys of a map.
