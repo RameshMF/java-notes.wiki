@@ -185,7 +185,7 @@ o.toString();
 o.equals(o1);
 ```
 
-33 Comparable Interface
+## Comparable Interface
 ```
 c.compareTo(Comparable)
 c is a Comparable object
