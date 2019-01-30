@@ -1,6 +1,9 @@
 In this article, we will discuss what are typical programming errors occurs in Java programming.
 
-Programming errors can be categorized into three types: syntax errors, runtime errors, and logic errors.
+Programming errors can be categorized into three types: 
+1. syntax error
+1. runtime errors
+1. logic errors
 ## Syntax Errors
 Errors that are detected by the compiler are called syntax errors or compile errors. Syntax errors result from errors in code construction, such as mistyping a keyword, omitting some necessary punctuation, or using an opening brace without a corresponding closing brace. 
 
